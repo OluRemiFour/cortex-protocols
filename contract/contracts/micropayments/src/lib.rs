@@ -309,7 +309,6 @@ impl MicropaymentsContract {
 
         let mut settled_amounts: Map<u64, i128> = Map::new(&env);
         let now = env.ledger().timestamp();
-        let ledger_seq = env.ledger().sequence();
 
         for id in stream_ids.iter() {
             if let Some(mut stream) = streams.get(id) {
@@ -394,7 +393,7 @@ impl MicropaymentsContract {
                 Some(s) => {
                     let status = SettlementStatus {
                         last_settled_amount: s.withdrawn,
-                        ledger_sequence: ledger_seq,
+                        ledger_sequence: ledger_seq as u64,
                     };
                     result.set(id, status);
                 }
@@ -402,7 +401,7 @@ impl MicropaymentsContract {
                     // Return zero status for non-existent streams
                     let status = SettlementStatus {
                         last_settled_amount: 0,
-                        ledger_sequence: ledger_seq,
+                        ledger_sequence: ledger_seq as u64,
                     };
                     result.set(id, status);
                 }
